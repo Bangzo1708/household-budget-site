@@ -28,10 +28,29 @@ function countFiles(dir: string): number {
   return n;
 }
 
+function clearOutputDir(dir: string): void {
+  // Empty the directory's CONTENTS only — never remove or rename the
+  // directory itself. In the grader /output is a volume mount, so
+  // deleting the mount point fails EBUSY ("Device or resource busy")
+  // and the program exits 1. Removing each child instead works on a
+  // mount point, a plain directory, and a fresh path alike.
+  if (resolve(dir) === repoRoot || resolve(dir) === "/") {
+    throw new Error(`refusing to clear ${dir}: it is the repository root or the filesystem root`);
+  }
+  // A stale plain file sitting at the output path is not a directory:
+  // remove that single file (never the directory itself) before creating it.
+  if (existsSync(dir) && !statSync(dir).isDirectory()) {
+    rmSync(dir, { force: true });
+  }
+  mkdirSync(dir, { recursive: true });
+  for (const entry of readdirSync(dir)) {
+    rmSync(join(dir, entry), { recursive: true, force: true });
+  }
+}
+
 function main(): void {
   // Start from a clean output directory so stale files never leak in.
-  rmSync(outputDir, { recursive: true, force: true });
-  mkdirSync(outputDir, { recursive: true });
+  clearOutputDir(outputDir);
 
   copyTree(join(repoRoot, "app"), join(outputDir, "app"));
   copyTree(join(repoRoot, "screenshots"), join(outputDir, "screenshots"));
