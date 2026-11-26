@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBase — Family Budget</title>
+<meta name="description" content="HomeBase helps your household plan income, track spending, pay bills on time and reach savings goals — all in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b7a4d'/%3E%3Cpath d='M6 17 16 7l10 10v9a1 1 0 0 1-1 1h-5v-7h-8v7H7a1 1 0 0 1-1-1v-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><path d="M4 17 16 5l12 12v11a1 1 0 0 1-1 1h-7v-8h-8v8H5a1 1 0 0 1-1-1V17z" fill="#fff"/><path d="M13 29v-8h6v8" fill="#1b7a4d"/></svg>
+      </span>
+      <span class="brand-text"><strong>HomeBase</strong><small>Family Budget</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <a href="#/" data-nav="dashboard">Dashboard</a>
+      <a href="#/transactions" data-nav="transactions">Transactions</a>
+      <a href="#/budgets" data-nav="budgets">Budgets</a>
+      <a href="#/goals" data-nav="goals">Goals</a>
+      <a href="#/bills" data-nav="bills">Bills</a>
+      <a href="#/reports" data-nav="reports">Reports</a>
+    </nav>
+    <div class="month-pill" id="month-pill">November 2026</div>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite">
+  <!-- Views are rendered here by app.js -->
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>HomeBase</strong> — a household budget planner for the whole family. Your data stays in this browser; nothing is sent anywhere.</p>
+    <p class="footer-links"><a href="#/">Dashboard</a> · <a href="#/transactions">Transactions</a> · <a href="#/budgets">Budgets</a> · <a href="#/goals">Goals</a> · <a href="#/bills">Bills</a> · <a href="#/reports">Reports</a></p>
+    <p class="footer-note">Sample household: the Alvarez family, November 2026. Edit anything — add a transaction, change a budget, fund a goal — and it is saved on this device.</p>
+  </div>
+</footer>
+
+<script src="/data.js"></script>
+<script src="/charts.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
